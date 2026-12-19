@@ -429,7 +429,7 @@ let chatBusy = false;
 
 function renderChat() {
   const entry = results[activeIdx];
-  if (!entry || !entry.result) { $('chat').hidden = true; return; }
+  if (!entry || !entry.result || !(entry.file instanceof File)) { $('chat').hidden = true; return; }
   $('chat').hidden = false;
   const log = chats[activeIdx] || (chats[activeIdx] = []);
   $('chatLog').innerHTML = log.map((m) => {
@@ -469,6 +469,26 @@ async function ask() {
 }
 $('ask').addEventListener('click', ask);
 $('question').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ask(); } });
+
+/* Two real runs, bundled so a demo can open a finished report without spending
+   a request. Chat stays off for these because there is no file to ask about. */
+$('showDemo').addEventListener('click', async () => {
+  try {
+    const res = await fetch('samples/demo-runs.json');
+    if (!res.ok) throw new Error('demo runs not found');
+    const runs = await res.json();
+    results = runs.map((run) => ({ file: { name: run.file.name, size: run.file.size, type: run.file.type }, result: run, demo: true }));
+    chats = {};
+    activeIdx = 0;
+    $('error').hidden = true;
+    $('pipeline').hidden = true;
+    renderSummary();
+    $('summary').hidden = false;
+    renderDetail();
+    renderChat();
+    $('summary').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) { showError('Could not load the demo runs: ' + e.message); }
+});
 
 window.verityRender = renderReport;
 applyLang();
