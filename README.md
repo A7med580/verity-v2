@@ -9,8 +9,16 @@ tools to check the numbers before an analyst gives you a verdict.
 |---|---|
 | Router | classifies the document, flags sensitive content |
 | Extractor | structured record: parties, dates, identifiers, line items, amounts, key facts with quotes |
+| Clause agent | contracts only: clause list with risk and quote, obligations, deadlines, missing clauses |
 | Verifier | function-calling loop: `calc`, `days_between`, `check_iban` — pass / fail / unknown per check |
 | Analyst | verdict `clear` / `review` / `reject`, findings with evidence, next actions, what was not verified |
+
+Beyond the analysis:
+
+- **Ask the document** — a chat that answers only from the document, quoting the exact span and its page, and refuses when the answer is not there.
+- **Export** — the record as JSON, as CSV (with a line-items block), the report as Markdown, and the raw trace.
+- **Many documents in one run** — a results table with type, verdict, failed checks and findings per file; tap a row for the full report.
+- **See finished reports** — two real saved runs, so the product can be shown with no API call at all.
 
 ## Run it locally
 
