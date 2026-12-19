@@ -13,7 +13,7 @@ const I18N = {
     keyLabel: 'Gemini API key', save: 'Save',
     keyHint: "Stays in this browser (localStorage) and is sent only to Google's Gemini API. Get a free key at aistudio.google.com/apikey.",
     dropTitle: 'Drop PDFs, photos of documents, or plain text', dropSub: 'or tap to choose files · up to 12 MB each',
-    samplesLabel: 'No document handy?', sBad: 'Invoice with an error', sClean: 'Clean invoice', sReceipt: 'Receipt (text)', sContract: 'Contract',
+    samplesLabel: 'No document handy?', sBad: 'Invoice with an error', sClean: 'Clean invoice', sReceipt: 'Receipt (text)', sContract: 'Contract', sDemo: 'See finished reports',
     run: 'Analyze documents', runNoKey: 'Add your Gemini key to start', runNoFile: 'Choose a document', runBusy: 'Analyzing…',
     working: 'working', queued: 'queued', failed: 'failed', skipped: 'skipped',
     vClear: 'Clear to process', vReview: 'Needs a human look', vReject: 'Do not process',
@@ -44,7 +44,7 @@ const I18N = {
     keyLabel: 'مفتاح Gemini', save: 'حفظ',
     keyHint: 'المفتاح يبقى في هذا المتصفح فقط ويُرسل إلى Gemini من جوجل. تقدر تجيب مفتاح مجاني من aistudio.google.com/apikey.',
     dropTitle: 'أفلت ملفات PDF أو صور مستندات أو نصاً', dropSub: 'أو اضغط لاختيار ملفات · حتى ١٢ ميجابايت للملف',
-    samplesLabel: 'مش لاقي مستند؟', sBad: 'فاتورة فيها خطأ', sClean: 'فاتورة سليمة', sReceipt: 'إيصال نصي', sContract: 'عقد',
+    samplesLabel: 'مش لاقي مستند؟', sBad: 'فاتورة فيها خطأ', sClean: 'فاتورة سليمة', sReceipt: 'إيصال نصي', sContract: 'عقد', sDemo: 'شوف تقارير جاهزة',
     run: 'حلّل المستندات', runNoKey: 'أضف مفتاح Gemini للبدء', runNoFile: 'اختر مستنداً', runBusy: 'جاري التحليل…',
     working: 'يعمل', queued: 'في الانتظار', failed: 'فشل', skipped: 'تم تخطيه',
     vClear: 'جاهز للمعالجة', vReview: 'يحتاج مراجعة بشرية', vReject: 'لا تعالجه',
@@ -96,7 +96,7 @@ function applyLang() {
   set('heroH1', d.h1); set('heroSub', d.sub);
   set('keyLabel', d.keyLabel); set('keySave', d.save); set('keyHint', d.keyHint);
   set('dropTitle', d.dropTitle); set('dropSub', d.dropSub); set('samplesLabel', d.samplesLabel);
-  set('sBad', d.sBad); set('sClean', d.sClean); set('sReceipt', d.sReceipt); set('sContract', d.sContract);
+  set('sBad', d.sBad); set('sClean', d.sClean); set('sReceipt', d.sReceipt); set('sContract', d.sContract); set('showDemo', d.sDemo);
   set('chatTitle', d.chatTitle); set('chatHint', d.chatHint); set('ask', d.askBtn);
   $('question').placeholder = d.askPlaceholder;
   set('foot', d.foot);
