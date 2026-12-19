@@ -74,6 +74,16 @@ The verifier is told, in its system instruction, that it **must** use these tool
 - Verified live: with Arabic on, a real invoice returned its verdict, headline, findings and check questions in Arabic with the amounts and IBAN preserved verbatim.
 - `?lang=ar` also opens the page in Arabic, for a link-first demo.
 
+## 3c. v2 capabilities
+
+**Chat over the document.** One extra agent: the document is re-sent with the question, and the answer contract is strict — answer only from the document, quote the exact span, give the page, and if the answer is not there set `answerable: false` and say what is missing. History is capped at the last six turns and passed back as model/user turns, so follow-ups work without a growing bill. The refusal path is a first-class output, not an error: the UI shows it in red with no citations.
+
+**Exports.** The extracted record leaves as JSON (route, extraction, clauses, checks, findings, verdict, usage), as CSV (sectioned field/value rows plus a separate line-items block so it opens in a spreadsheet), as Markdown, and the raw trace. All generated in the browser from data already in memory.
+
+**Contract mode.** When the router says contract, a clause agent runs between extraction and verification. It returns clauses with a risk level and a risk reason, obligations with party and deadline, deadlines with dates, and the standard clauses that are missing. Every item carries its quote and page. The prompt forbids legal advice: it describes what the words do, not whether they are enforceable.
+
+**Multiple documents.** Files are analyzed sequentially, one pipeline each, so a single free-tier quota is not burst. Results collect into a table — type, verdict, failed checks, findings — and tapping a row opens that document's report, chat and exports. A failed document shows its error in its own row without killing the run.
+
 ## 4. Model choice
 
 | | |
