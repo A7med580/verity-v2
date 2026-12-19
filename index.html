@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Verity — four agents read your document</title>
+<meta name="description" content="Upload documents. Four agents read them, check the numbers with real tools, answer questions with page-level citations, and export the record." />
+<meta name="theme-color" content="#0b0f14" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f14'/%3E%3Cpath d='M8 10h16M8 16h11M8 22h7' stroke='%23f0b429' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="name">Verity</span>
+    <span class="tag" id="brandTag">document intelligence</span>
+  </div>
+  <div class="hdr-actions">
+    <button id="langBtn" class="ghost" type="button">العربية</button>
+    <button id="keyToggle" class="ghost" type="button">API key</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 id="heroH1">Four agents read your document, then check its numbers.</h1>
+    <p class="sub" id="heroSub">Upload one document or ten. A router classifies each one, an extractor pulls the fields, a verifier runs the arithmetic and the IBAN checksum with real tools, and an analyst gives a verdict. Then ask the document questions and get page-level quotes back.</p>
+  </section>
+
+  <section id="keyPanel" class="panel keypanel" hidden>
+    <label for="apiKey" id="keyLabel">Gemini API key</label>
+    <div class="keyrow">
+      <input id="apiKey" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false" />
+      <button id="keySave" type="button" class="solid">Save</button>
+    </div>
+    <p class="hint" id="keyHint">Stays in this browser and is sent only to Google's Gemini API.</p>
+  </section>
+
+  <section class="panel input">
+    <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose documents">
+      <input id="file" type="file" accept="application/pdf,image/*,.txt,.md,.csv" multiple hidden />
+      <p class="droptitle" id="dropTitle">Drop PDFs, photos of documents, or plain text</p>
+      <p class="dropsub" id="dropSub">or tap to choose files · up to 12 MB each</p>
+    </div>
+    <div class="samples">
+      <span class="samples-label" id="samplesLabel">No document handy?</span>
+      <button class="chip" type="button" data-sample="invoice-bad.pdf" id="sBad">Invoice with an error</button>
+      <button class="chip" type="button" data-sample="invoice.pdf" id="sClean">Clean invoice</button>
+      <button class="chip" type="button" data-sample="receipt.txt" id="sReceipt">Receipt (text)</button>
+      <button class="chip" type="button" data-sample="contract.pdf" id="sContract">Contract</button>
+    </div>
+    <div id="fileList" class="filelist" hidden></div>
+    <button id="run" class="solid run" type="button" disabled>Analyze documents</button>
+  </section>
+
+  <section id="pipeline" class="pipeline" hidden>
+    <p class="runnote" id="runNote"></p>
+    <div class="steps" id="steps"></div>
+  </section>
+
+  <section id="summary" class="summary" hidden></section>
+  <section id="report" class="report" hidden></section>
+  <section id="chat" class="chat" hidden>
+    <h2 class="chattitle" id="chatTitle">Ask this document</h2>
+    <div id="chatLog" class="chatlog"></div>
+    <div class="chatinput">
+      <input id="question" type="text" placeholder="What is the due date?" autocomplete="off" />
+      <button id="ask" class="solid" type="button">Ask</button>
+    </div>
+    <p class="hint" id="chatHint">Answers quote the document and give the page. If it is not in the document, it says so.</p>
+  </section>
+
+  <section id="error" class="panel err" hidden></section>
+
+  <footer class="foot"><span id="foot">Built for the agentic AI workshop · Gemini free tier · no server of ours sees your file</span></footer>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
